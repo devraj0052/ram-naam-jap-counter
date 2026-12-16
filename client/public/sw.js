@@ -1,19 +1,29 @@
-const CACHE_NAME = 'shri-ram-jap-v3';
-const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/favicon.ico',
+const CACHE_NAME = 'shri-ram-jap-v5';
+
+const getScopedPath = (relativePath) => {
+  try {
+    return new URL(relativePath, self.registration.scope).pathname;
+  } catch {
+    return relativePath.replace(/^\./, '');
+  }
+};
+
+const getStaticAssets = () => [
+  getScopedPath('./'),
+  getScopedPath('./index.html'),
+  getScopedPath('./manifest.webmanifest'),
+  getScopedPath('./icon-192.png'),
+  getScopedPath('./icon-512.png'),
+  getScopedPath('./favicon.ico'),
+  getScopedPath('./assets/ram/darshan_1.png'),
 ];
 
-// Install: Cache critical static assets
+// Install: Cache critical static assets with repository subpath awareness
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[ServiceWorker] Caching app shell');
-      return cache.addAll(STATIC_ASSETS);
+      console.log('[ServiceWorker] Caching app shell for scope:', self.registration.scope);
+      return cache.addAll(getStaticAssets());
     })
   );
   self.skipWaiting();
@@ -41,13 +51,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   // For API calls: Network-First with offline vs server error diagnosis
-  if (url.pathname.startsWith('/api/')) {
+  if (url.pathname.includes('/api/')) {
     event.respondWith(
       fetch(event.request).catch(() => {
         const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
         const msg = isOffline
           ? 'You are currently offline. Local changes have been saved and will sync automatically when connected.'
-          : 'Unable to reach backend server. Please verify the backend is running on port 5000.';
+          : 'Unable to reach backend server. Local counting and history remain available offline.';
         return new Response(
           JSON.stringify({
             offline: isOffline,
@@ -64,14 +74,44 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // For static assets & navigation: Stale-While-Revalidate or Cache-First
+  // Only cache GET requests
+  if (event.request.method !== 'GET') {
+    return;
+  }
+
+  // Navigation requests (HTML): Network-First so new deployments load immediately, with offline cache fallback
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(event.request).then(
+            (cached) =>
+              cached ||
+              caches.match(getScopedPath('./index.html')).then((idx) => idx || caches.match(getScopedPath('./')))
+          );
+        })
+    );
+    return;
+  }
+
+  // Static assets, fonts, and images: Cache-First with background refresh (Stale-While-Revalidate)
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
-        // Fetch in background to update cache
         fetch(event.request)
           .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
+            if (
+              networkResponse &&
+              networkResponse.status === 200 &&
+              (networkResponse.type === 'basic' || networkResponse.type === 'cors')
+            ) {
               caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
             }
           })
@@ -80,7 +120,11 @@ self.addEventListener('fetch', (event) => {
       }
 
       return fetch(event.request).then((networkResponse) => {
-        if (!networkResponse || networkResponse.status !== 200 || (networkResponse.type !== 'basic' && networkResponse.type !== 'cors')) {
+        if (
+          !networkResponse ||
+          networkResponse.status !== 200 ||
+          (networkResponse.type !== 'basic' && networkResponse.type !== 'cors')
+        ) {
           return networkResponse;
         }
         const responseToCache = networkResponse.clone();
@@ -88,10 +132,6 @@ self.addEventListener('fetch', (event) => {
           cache.put(event.request, responseToCache);
         });
         return networkResponse;
-      }).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
       });
     })
   );
@@ -117,4 +157,3 @@ self.addEventListener('sync', (event) => {
     );
   }
 });
-

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, LogIn, ArrowRight } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, LogIn, CloudOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { api } from '../services/api';
 
 interface LoginPageProps {
   onNavigate: (page: string, params?: any) => void;
@@ -52,6 +53,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
             Sign in to sync your Ram Naam Jap across all your devices
           </p>
         </div>
+
+        {!api.isCloudBackendAvailable() && (
+          <div className="mb-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs flex items-start gap-2">
+            <CloudOff className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+            <span>
+              <strong>Static Hosting Mode:</strong> GitHub Pages hosts the frontend only. Use the Jap Counter, History, and Charts in <strong>Guest / Offline Mode</strong> with local IndexedDB persistence, or connect a backend via <code>VITE_API_URL</code>.
+            </span>
+          </div>
+        )}
 
         {error && (
           <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-xs font-medium">

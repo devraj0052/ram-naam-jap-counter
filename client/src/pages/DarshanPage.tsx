@@ -47,7 +47,7 @@ export const DarshanPage: React.FC = () => {
               }`}
             >
               <img
-                src={`/assets/ram/darshan_${id}.png`}
+                src={`${import.meta.env.BASE_URL}assets/ram/darshan_${id}.png`}
                 alt={`Shri Ram Darshan ${id}`}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"

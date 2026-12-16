@@ -7,8 +7,9 @@ import {
   CountEvent,
 } from '../types/shared';
 
-// Use VITE_API_URL when deployed (e.g. on Vercel pointing to Render) or fallback to local proxy /api
+// Use VITE_API_URL when deployed with a separate backend (e.g. Render) or fallback to local proxy /api
 const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+const HAS_EXTERNAL_API = Boolean(import.meta.env.VITE_API_URL);
 
 class ApiClient {
   private token: string | null = null;
@@ -17,6 +18,14 @@ class ApiClient {
     if (typeof window !== 'undefined') {
       this.token = localStorage.getItem('ramjap_auth_token');
     }
+  }
+
+  public isCloudBackendAvailable(): boolean {
+    if (HAS_EXTERNAL_API || typeof window === 'undefined') {
+      return true;
+    }
+    // GitHub Pages serves static frontend assets only unless VITE_API_URL points to a live backend
+    return !window.location.hostname.endsWith('.github.io');
   }
 
   public setToken(token: string | null) {
@@ -36,6 +45,12 @@ class ApiClient {
   }
 
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+    if (!this.isCloudBackendAvailable()) {
+      throw new Error(
+        'Cloud login & sync require a live backend server (GitHub Pages hosts the static app only). Your Ram Naam Jap counts, history, and charts continue to work locally on this device.'
+      );
+    }
+
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       ...(options.headers as Record<string, string>),

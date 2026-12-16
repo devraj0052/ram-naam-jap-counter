@@ -76,14 +76,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               title="Click to view all Shri Ram wallpapers"
             >
               <img
-                src={`/assets/ram/darshan_${selectedDarshanId}.png`}
+                src={`${import.meta.env.BASE_URL}assets/ram/darshan_${selectedDarshanId}.png`}
                 alt="Lord Shri Ram Divine Darshan"
                 className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 loading="eager"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   if (!target.src.includes('darshan_1.png')) {
-                    target.src = '/assets/ram/darshan_1.png';
+                    target.src = `${import.meta.env.BASE_URL}assets/ram/darshan_1.png`;
                   }
                 }}
               />

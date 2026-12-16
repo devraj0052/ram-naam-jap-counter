@@ -19,20 +19,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-saffron-50/90 dark:bg-stone-950/90 border-b border-saffron-200/60 dark:border-stone-800 transition-colors">
-      <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-5xl mx-auto px-2.5 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand */}
         <div
           onClick={() => onNavigate('home')}
-          className="flex items-center gap-2.5 cursor-pointer group shrink-0"
+          className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group min-w-0"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-saffron-600 to-amber-500 flex items-center justify-center text-white font-sacred text-2xl font-bold shadow-md shadow-saffron-500/20 group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-saffron-600 to-amber-500 flex items-center justify-center text-white font-sacred text-lg sm:text-2xl font-bold shadow-md shadow-saffron-500/20 group-hover:scale-105 transition-transform">
             राम
           </div>
-          <div>
-            <h1 className="font-heading font-bold text-lg leading-tight text-saffron-950 dark:text-amber-100">
+          <div className="min-w-0">
+            <h1 className="font-heading font-bold text-sm sm:text-lg leading-tight text-saffron-950 dark:text-amber-100 truncate">
               {t.appTitle}
             </h1>
-            <p className="text-[11px] text-saffron-700 dark:text-amber-300 font-sacred">
+            <p className="hidden sm:block text-[11px] text-saffron-700 dark:text-amber-300 font-sacred truncate">
               {t.ramMantra}
             </p>
           </div>
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Cloud Sync Status Badge */}
           <SyncBadge />
 
@@ -86,16 +86,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
           <button
             onClick={toggleSound}
             title={soundEnabled ? 'Mute Chimes' : 'Unmute Chimes'}
-            className="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-saffron-100 dark:hover:bg-stone-800 transition-colors"
+            aria-label={soundEnabled ? 'Mute Chimes' : 'Unmute Chimes'}
+            className="p-1.5 sm:p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-saffron-100 dark:hover:bg-stone-800 transition-colors"
           >
             {soundEnabled ? <Volume2 className="w-4 h-4 text-saffron-600 dark:text-saffron-400" /> : <VolumeX className="w-4 h-4 text-stone-400" />}
           </button>
 
           {/* Language Switcher */}
-          <div className="flex items-center bg-saffron-100 dark:bg-stone-800 rounded-lg p-0.5 text-xs font-medium">
+          <div className="flex items-center bg-saffron-100 dark:bg-stone-800 rounded-lg p-0.5 text-[11px] sm:text-xs font-medium">
             <button
               onClick={() => setLanguage('en')}
-              className={`px-2 py-1 rounded-md transition-all ${
+              className={`px-1.5 sm:px-2 py-1 rounded-md transition-all ${
                 language === 'en'
                   ? 'bg-white dark:bg-stone-700 text-saffron-700 dark:text-amber-200 shadow-sm font-bold'
                   : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
@@ -105,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
             </button>
             <button
               onClick={() => setLanguage('gu')}
-              className={`px-2 py-1 rounded-md transition-all ${
+              className={`px-1.5 sm:px-2 py-1 rounded-md transition-all ${
                 language === 'gu'
                   ? 'bg-white dark:bg-stone-700 text-saffron-700 dark:text-amber-200 shadow-sm font-bold'
                   : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
@@ -115,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
             </button>
             <button
               onClick={() => setLanguage('hi')}
-              className={`px-2 py-1 rounded-md transition-all ${
+              className={`px-1.5 sm:px-2 py-1 rounded-md transition-all ${
                 language === 'hi'
                   ? 'bg-white dark:bg-stone-700 text-saffron-700 dark:text-amber-200 shadow-sm font-bold'
                   : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
@@ -129,7 +130,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
           <button
             onClick={() => setTheme(theme === 'saffron' ? 'dark' : theme === 'dark' ? 'light' : 'saffron')}
             title={`Current Theme: ${theme}. Click to switch.`}
-            className="p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-saffron-100 dark:hover:bg-stone-800 transition-colors"
+            aria-label={`Current Theme: ${theme}. Click to switch.`}
+            className="p-1.5 sm:p-2 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-saffron-100 dark:hover:bg-stone-800 transition-colors"
           >
             {theme === 'dark' ? (
               <Moon className="w-4 h-4 text-amber-400" />
@@ -175,10 +177,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentPage }) => {
           ) : (
             <button
               onClick={() => onNavigate('login')}
-              className="flex items-center gap-1 bg-gradient-to-r from-saffron-600 to-amber-600 hover:from-saffron-700 hover:to-amber-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition-all active:scale-95"
+              title={t.login}
+              aria-label={t.login}
+              className="flex items-center gap-1 bg-gradient-to-r from-saffron-600 to-amber-600 hover:from-saffron-700 hover:to-amber-700 text-white text-xs font-semibold px-2 sm:px-3 py-1.5 rounded-lg shadow-sm transition-all active:scale-95"
             >
               <LogIn className="w-3.5 h-3.5" />
-              <span>{t.login}</span>
+              <span className="hidden sm:inline">{t.login}</span>
             </button>
           )}
         </div>
