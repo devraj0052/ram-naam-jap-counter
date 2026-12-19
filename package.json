@@ -5,11 +5,15 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "npm --prefix backend install && npm --prefix client install",
     "dev:backend": "npm --prefix backend run dev",
     "dev:client": "npm --prefix client run dev",
-    "dev": "npm --prefix backend run dev",
+    "dev": "node server.mjs",
+    "build": "npm run build:client && npm run build:backend",
     "build:backend": "npm --prefix backend run build",
     "build:client": "npm --prefix client run build",
+    "start": "node server.mjs",
+    "lint": "client/node_modules/.bin/tsc --noEmit -p client/tsconfig.json && backend/node_modules/.bin/tsc --noEmit -p backend/tsconfig.json",
     "test": "node backend/test/e2e.test.js"
   }
 }

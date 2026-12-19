@@ -1,11 +1,16 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ENV } from './config/env.js';
 import { getDb } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import syncRoutes from './routes/syncRoutes.js';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.set('trust proxy', 1);
 
 // Initialize database
 try {
@@ -20,6 +25,7 @@ try {
 const configuredOrigins = [
   ENV.FRONTEND_URL,
   ENV.CLIENT_URL,
+  process.env.APP_URL || '',
   'http://localhost:5173',
   'http://localhost:3000',
   'http://localhost:8081',
@@ -52,7 +58,12 @@ app.use(cors({
       return callback(null, true);
     }
 
-    // 6. Local development domains & IP ports
+    // 6. Cloud Run / preview deployments (*.run.app)
+    if (/^https:\/\/([a-z0-9-]+\.)*run\.app$/i.test(origin)) {
+      return callback(null, true);
+    }
+
+    // 7. Local development domains & IP ports
     if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
       return callback(null, true);
     }
@@ -91,8 +102,23 @@ app.get('/api/health', (_req: Request, res: Response) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/sync', syncRoutes);
 
-// 404 Handler
+// Serve built frontend static files
+const clientDistPath = path.resolve(__dirname, '..', '..', 'client', 'dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+}
+
+// API 404 & SPA Fallback Handler
 app.use((req: Request, res: Response) => {
+  if (req.path.startsWith('/api')) {
+    res.status(404).json({ error: `Endpoint not found: ${req.method} ${req.originalUrl}` });
+    return;
+  }
+  const indexPath = path.join(clientDistPath, 'index.html');
+  if (req.method === 'GET' && fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+    return;
+  }
   res.status(404).json({ error: `Endpoint not found: ${req.method} ${req.originalUrl}` });
 });
 
@@ -113,9 +139,21 @@ const server = app.listen(ENV.PORT, '0.0.0.0', () => {
   console.log(`====================================================`);
 });
 
-process.on('SIGTERM', () => {
-  console.log('SIGTERM received. Shutting down gracefully...');
-  server.close(() => process.exit(0));
+server.on('error', (err: NodeJS.ErrnoException) => {
+  console.error('[Server] Failed to start listener:', err.message);
+  process.exit(1);
 });
+
+const shutdown = (signal: string) => {
+  console.log(`${signal} received. Shutting down gracefully...`);
+  server.close(() => process.exit(0));
+  if (typeof server.closeAllConnections === 'function') {
+    server.closeAllConnections();
+  }
+  setTimeout(() => process.exit(0), 2000).unref();
+};
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 export default app;

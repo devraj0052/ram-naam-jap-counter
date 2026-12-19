@@ -65,28 +65,28 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
 
   return (
     <div className="w-full max-w-md mx-auto pt-4 pb-24 sm:pb-8">
-      <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="theme-card rounded-3xl p-6 sm:p-8 shadow-theme-lg">
         <div className="text-center mb-6">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-100 dark:bg-stone-800 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-3">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-theme-muted flex items-center justify-center text-theme-accent-text mb-3">
             <KeyRound className="w-6 h-6" />
           </div>
-          <h2 className="font-heading font-bold text-2xl text-stone-900 dark:text-white">
+          <h2 className="font-heading font-bold text-2xl text-theme-text">
             {t.resetPassword}
           </h2>
-          <p className="text-xs text-stone-500 mt-1">
+          <p className="text-xs text-theme-text-muted mt-1">
             Enter the 6-digit code sent to your email and your new password
           </p>
         </div>
 
         {message && (
-          <div className="mb-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-medium flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-theme-success-bg border border-theme-success-border text-theme-success-text text-xs font-medium flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{message}</span>
           </div>
         )}
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-xs font-medium flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-theme-danger-bg border border-theme-danger-border text-theme-danger-text text-xs font-medium flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -94,7 +94,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.email}
             </label>
             <input
@@ -102,12 +102,12 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
+              className="w-full px-4 py-2.5 rounded-xl theme-input text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               6-Digit Reset Code
             </label>
             <input
@@ -117,12 +117,12 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
               placeholder="e.g. 123456"
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-base tracking-widest font-mono text-center focus:outline-none focus:ring-2 focus:ring-saffron-500 font-bold"
+              className="w-full px-4 py-2.5 rounded-xl theme-input text-base tracking-widest font-mono text-center font-bold"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.newPassword}
             </label>
             <div className="relative">
@@ -132,12 +132,13 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="At least 8 characters"
-                className="w-full pl-4 pr-10 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
+                className="w-full pl-4 pr-10 py-2.5 rounded-xl theme-input text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3.5 top-3 text-theme-text-muted hover:text-theme-text"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -145,7 +146,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.confirmPassword}
             </label>
             <input
@@ -154,14 +155,14 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Re-enter new password"
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
+              className="w-full px-4 py-2.5 rounded-xl theme-input text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-600 hover:from-saffron-700 hover:to-amber-700 text-white font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl theme-btn-primary font-bold text-sm active:scale-95 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
           >
             {loading ? (
               <span>Resetting Password...</span>

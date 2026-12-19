@@ -24,7 +24,10 @@ export const FooterNav: React.FC<FooterNavProps> = ({ currentPage, onNavigate })
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-stone-950/95 backdrop-blur-md border-t border-saffron-200 dark:border-stone-800 pb-safe pt-1 sm:hidden">
+    <nav
+      className="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-md border-t border-theme-border pb-safe pt-1 sm:hidden transition-colors duration-200"
+      style={{ backgroundColor: 'var(--color-nav-bg)' }}
+    >
       <div className="max-w-md mx-auto grid grid-cols-4 h-14">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -33,13 +36,14 @@ export const FooterNav: React.FC<FooterNavProps> = ({ currentPage, onNavigate })
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => onNavigate(item.id)}
               title={item.label}
               aria-label={item.label}
               className={`flex flex-col items-center justify-center gap-0.5 transition-colors ${
                 isActive
-                  ? 'text-saffron-600 dark:text-amber-400 font-bold'
-                  : 'text-stone-500 dark:text-stone-400 hover:text-stone-800'
+                  ? 'text-theme-accent-text font-bold'
+                  : 'text-theme-text-muted hover:text-theme-text'
               }`}
             >
               <Icon className={`w-5 h-5 ${isActive ? 'scale-110' : ''} transition-transform`} />

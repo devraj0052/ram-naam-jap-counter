@@ -83,7 +83,7 @@ export const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-saffron-50/40 dark:bg-stone-950 text-stone-900 dark:text-stone-100 transition-colors">
+    <div className="min-h-screen flex flex-col text-theme-text transition-colors duration-200">
       <Navbar onNavigate={navigate} currentPage={currentPage} />
       
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-6">

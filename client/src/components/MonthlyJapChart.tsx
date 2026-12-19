@@ -80,19 +80,19 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
     : 500;
 
   return (
-    <div className="w-full bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-3xl p-5 shadow-sm mb-6">
+    <div className="w-full theme-card rounded-3xl p-5 mb-6">
       {/* Header Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-saffron-100 dark:bg-stone-800 text-saffron-600 dark:text-amber-400">
+            <div className="p-2 rounded-xl bg-theme-muted text-theme-accent-text">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-heading font-bold text-base text-stone-900 dark:text-white">
+              <h3 className="font-heading font-bold text-base text-theme-text">
                 {viewMode === 'monthly' ? 'Monthly Jap Analytics' : 'Yearly Jap Overview'}
               </h3>
-              <p className="text-[11px] text-stone-400">
+              <p className="text-[11px] text-theme-text-muted">
                 {viewMode === 'monthly'
                   ? `${monthlyData?.monthName || ''} ${selectedYear} daily breakdown`
                   : `Full ${selectedYear} monthly trends`}
@@ -104,23 +104,25 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
         {/* View Switcher & Month Navigation */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
           {/* Monthly / Yearly Toggle */}
-          <div className="flex items-center bg-saffron-100 dark:bg-stone-800 p-0.5 rounded-xl text-xs font-semibold">
+          <div className="flex items-center bg-theme-muted border border-theme-border-subtle p-0.5 rounded-xl text-xs font-semibold">
             <button
+              type="button"
               onClick={() => setViewMode('monthly')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'monthly'
-                  ? 'bg-white dark:bg-stone-700 text-saffron-700 dark:text-amber-300 shadow-sm'
-                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
+                  ? 'bg-theme-surface text-theme-accent-text shadow-theme-sm'
+                  : 'text-theme-text-secondary hover:text-theme-text'
               }`}
             >
               Monthly
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('yearly')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 viewMode === 'yearly'
-                  ? 'bg-white dark:bg-stone-700 text-saffron-700 dark:text-amber-300 shadow-sm'
-                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900'
+                  ? 'bg-theme-surface text-theme-accent-text shadow-theme-sm'
+                  : 'text-theme-text-secondary hover:text-theme-text'
               }`}
             >
               Yearly
@@ -129,41 +131,49 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
 
           {/* Month Navigator (visible when in monthly mode) */}
           {viewMode === 'monthly' ? (
-            <div className="flex items-center gap-1 bg-stone-100 dark:bg-stone-800 rounded-xl p-0.5">
+            <div className="flex items-center gap-1 bg-theme-muted border border-theme-border-subtle rounded-xl p-0.5">
               <button
+                type="button"
                 onClick={handlePrevMonth}
                 title="Previous Month"
-                className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors"
+                aria-label="Previous Month"
+                className="p-1.5 rounded-lg hover:bg-theme-surface text-theme-text-secondary transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-semibold px-1 text-stone-700 dark:text-stone-200">
+              <span className="text-xs font-semibold px-1 text-theme-text">
                 {monthlyData?.monthName.slice(0, 3)} '{String(selectedYear).slice(2)}
               </span>
               <button
+                type="button"
                 onClick={handleNextMonth}
                 title="Next Month"
-                className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors"
+                aria-label="Next Month"
+                className="p-1.5 rounded-lg hover:bg-theme-surface text-theme-text-secondary transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-1 bg-stone-100 dark:bg-stone-800 rounded-xl p-0.5">
+            <div className="flex items-center gap-1 bg-theme-muted border border-theme-border-subtle rounded-xl p-0.5">
               <button
+                type="button"
                 onClick={() => setSelectedYear((y) => y - 1)}
                 title="Previous Year"
-                className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors"
+                aria-label="Previous Year"
+                className="p-1.5 rounded-lg hover:bg-theme-surface text-theme-text-secondary transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-semibold px-1.5 text-stone-700 dark:text-stone-200">
+              <span className="text-xs font-semibold px-1.5 text-theme-text">
                 {selectedYear}
               </span>
               <button
+                type="button"
                 onClick={() => setSelectedYear((y) => y + 1)}
                 title="Next Year"
-                className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors"
+                aria-label="Next Year"
+                className="p-1.5 rounded-lg hover:bg-theme-surface text-theme-text-secondary transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -175,54 +185,54 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
       {/* KPI Metric Highlights for Selected Month */}
       {viewMode === 'monthly' && monthlyData && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
-          <div className="bg-saffron-50/60 dark:bg-stone-800/60 border border-saffron-100 dark:border-stone-800 rounded-2xl p-3 text-center">
-            <span className="text-[10px] text-stone-500 dark:text-stone-400 flex items-center justify-center gap-1 mb-0.5">
-              <Calendar className="w-3.5 h-3.5 text-saffron-500" />
+          <div className="bg-theme-subtle border border-theme-border-subtle rounded-2xl p-3 text-center">
+            <span className="text-[10px] text-theme-text-muted flex items-center justify-center gap-1 mb-0.5">
+              <Calendar className="w-3.5 h-3.5 text-theme-accent-text" />
               <span>Month Total</span>
             </span>
-            <span className="font-heading text-lg font-bold text-saffron-600 dark:text-amber-400 block">
+            <span className="font-heading text-lg font-bold text-theme-accent-text block">
               {monthlyData.totalCount.toLocaleString()}
             </span>
-            <span className="text-[10px] text-stone-400">
+            <span className="text-[10px] text-theme-text-muted">
               ({monthlyData.totalMalas} Malas)
             </span>
           </div>
 
-          <div className="bg-saffron-50/60 dark:bg-stone-800/60 border border-saffron-100 dark:border-stone-800 rounded-2xl p-3 text-center">
-            <span className="text-[10px] text-stone-500 dark:text-stone-400 flex items-center justify-center gap-1 mb-0.5">
-              <Activity className="w-3.5 h-3.5 text-amber-500" />
+          <div className="bg-theme-subtle border border-theme-border-subtle rounded-2xl p-3 text-center">
+            <span className="text-[10px] text-theme-text-muted flex items-center justify-center gap-1 mb-0.5">
+              <Activity className="w-3.5 h-3.5 text-amber-600" />
               <span>Daily Average</span>
             </span>
-            <span className="font-heading text-lg font-bold text-amber-600 dark:text-amber-300 block">
+            <span className="font-heading text-lg font-bold text-theme-text block">
               {monthlyData.dailyAverage.toLocaleString()}
             </span>
-            <span className="text-[10px] text-stone-400">
+            <span className="text-[10px] text-theme-text-muted">
               per active day
             </span>
           </div>
 
-          <div className="bg-saffron-50/60 dark:bg-stone-800/60 border border-saffron-100 dark:border-stone-800 rounded-2xl p-3 text-center">
-            <span className="text-[10px] text-stone-500 dark:text-stone-400 flex items-center justify-center gap-1 mb-0.5">
-              <Flame className="w-3.5 h-3.5 text-orange-500" />
+          <div className="bg-theme-subtle border border-theme-border-subtle rounded-2xl p-3 text-center">
+            <span className="text-[10px] text-theme-text-muted flex items-center justify-center gap-1 mb-0.5">
+              <Flame className="w-3.5 h-3.5 text-theme-accent-text" />
               <span>Peak Day</span>
             </span>
-            <span className="font-heading text-lg font-bold text-orange-600 dark:text-orange-400 block">
+            <span className="font-heading text-lg font-bold text-theme-accent-text block">
               {monthlyData.highestDay ? monthlyData.highestDay.count.toLocaleString() : '0'}
             </span>
-            <span className="text-[10px] text-stone-400 truncate block">
+            <span className="text-[10px] text-theme-text-muted truncate block">
               {monthlyData.highestDay ? monthlyData.highestDay.date.slice(5) : 'None'}
             </span>
           </div>
 
-          <div className="bg-saffron-50/60 dark:bg-stone-800/60 border border-saffron-100 dark:border-stone-800 rounded-2xl p-3 text-center">
-            <span className="text-[10px] text-stone-500 dark:text-stone-400 flex items-center justify-center gap-1 mb-0.5">
-              <Layers className="w-3.5 h-3.5 text-emerald-500" />
+          <div className="bg-theme-subtle border border-theme-border-subtle rounded-2xl p-3 text-center">
+            <span className="text-[10px] text-theme-text-muted flex items-center justify-center gap-1 mb-0.5">
+              <Layers className="w-3.5 h-3.5 text-theme-success-text" />
               <span>Active Days</span>
             </span>
-            <span className="font-heading text-lg font-bold text-emerald-600 dark:text-emerald-400 block">
+            <span className="font-heading text-lg font-bold text-theme-success-text block">
               {monthlyData.activeDaysCount} / {monthlyData.daysInMonth}
             </span>
-            <span className="text-[10px] text-stone-400">
+            <span className="text-[10px] text-theme-text-muted">
               {Math.round((monthlyData.activeDaysCount / monthlyData.daysInMonth) * 100)}% consistency
             </span>
           </div>
@@ -230,10 +240,10 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
       )}
 
       {/* Interactive Tooltip Callout */}
-      <div className="min-h-[28px] mb-2 flex items-center justify-between text-xs text-stone-600 dark:text-stone-300 px-1">
+      <div className="min-h-[28px] mb-2 flex items-center justify-between text-xs text-theme-text-secondary px-1">
         {hoveredBar ? (
           <div className="flex items-center gap-2 animate-fade-in font-medium">
-            <span className="px-2 py-0.5 rounded-md bg-saffron-100 dark:bg-stone-800 text-saffron-700 dark:text-amber-300 font-bold">
+            <span className="px-2 py-0.5 rounded-md bg-theme-muted text-theme-accent-text font-bold">
               {hoveredBar.label}
             </span>
             <span>
@@ -241,7 +251,7 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
             </span>
           </div>
         ) : (
-          <span className="text-stone-400 text-[11px] italic">
+          <span className="text-theme-text-muted text-[11px] italic">
             Tap or hover over any bar to view details
           </span>
         )}
@@ -250,7 +260,7 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
       {/* SVG Responsive Bar Chart */}
       <div className="w-full overflow-x-auto pb-2">
         {viewMode === 'monthly' && monthlyData ? (
-          <div className="min-w-[500px] h-48 relative flex items-end justify-between gap-1 pt-6 px-1 border-b border-stone-200 dark:border-stone-800">
+          <div className="min-w-[500px] h-48 relative flex items-end justify-between gap-1 pt-6 px-1 border-b border-theme-border">
             {monthlyData.dailyBreakdown.map((item) => {
               const heightPct = item.count > 0 ? Math.max(8, (item.count / maxMonthlyCount) * 100) : 3;
               const isToday =
@@ -277,21 +287,26 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
                 >
                   {/* Bar */}
                   <div
-                    style={{ height: `${heightPct}%` }}
+                    style={{
+                      height: `${heightPct}%`,
+                      ...(item.count > 0
+                        ? {
+                            backgroundImage: isToday
+                              ? 'linear-gradient(to top, var(--color-primary-to), var(--color-bar-to))'
+                              : 'linear-gradient(to top, var(--color-bar-from), var(--color-bar-to))',
+                          }
+                        : { backgroundColor: 'var(--color-bar-track)' }),
+                    }}
                     className={`w-full rounded-t-md transition-all duration-300 ${
-                      item.count > 0
-                        ? isToday
-                          ? 'bg-gradient-to-t from-saffron-600 to-amber-400 shadow-sm'
-                          : 'bg-gradient-to-t from-saffron-500 to-orange-400 hover:brightness-110'
-                        : 'bg-stone-100 dark:bg-stone-800'
+                      item.count > 0 ? 'hover:brightness-110 shadow-sm' : ''
                     }`}
                   />
                   {/* Day Label */}
                   <span
                     className={`text-[9px] mt-1.5 font-mono ${
                       isToday
-                        ? 'text-saffron-600 dark:text-amber-400 font-bold'
-                        : 'text-stone-400'
+                        ? 'text-theme-accent-text font-bold'
+                        : 'text-theme-text-muted'
                     }`}
                   >
                     {item.day % 2 !== 0 || item.day === monthlyData.daysInMonth ? item.day : ''}
@@ -302,7 +317,7 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
           </div>
         ) : viewMode === 'yearly' && yearlyData ? (
           /* Yearly 12-Month Bar Chart */
-          <div className="w-full h-48 relative flex items-end justify-between gap-2 pt-6 px-2 border-b border-stone-200 dark:border-stone-800">
+          <div className="w-full h-48 relative flex items-end justify-between gap-2 pt-6 px-2 border-b border-theme-border">
             {yearlyData.monthlyBreakdown.map((item) => {
               const heightPct = item.count > 0 ? Math.max(10, (item.count / maxYearlyCount) * 100) : 4;
               const isCurrentMonth = item.month === today.getMonth() + 1 && selectedYear === today.getFullYear();
@@ -327,20 +342,25 @@ export const MonthlyJapChart: React.FC<MonthlyJapChartProps> = ({ currentLifetim
                   className="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer"
                 >
                   <div
-                    style={{ height: `${heightPct}%` }}
+                    style={{
+                      height: `${heightPct}%`,
+                      ...(item.count > 0
+                        ? {
+                            backgroundImage: isCurrentMonth
+                              ? 'linear-gradient(to top, var(--color-primary-to), var(--color-bar-to))'
+                              : 'linear-gradient(to top, var(--color-bar-from), var(--color-bar-to))',
+                          }
+                        : { backgroundColor: 'var(--color-bar-track)' }),
+                    }}
                     className={`w-full rounded-t-lg transition-all duration-300 ${
-                      item.count > 0
-                        ? isCurrentMonth
-                          ? 'bg-gradient-to-t from-saffron-600 to-amber-400'
-                          : 'bg-gradient-to-t from-saffron-500 to-orange-500 hover:brightness-110'
-                        : 'bg-stone-100 dark:bg-stone-800'
+                      item.count > 0 ? 'hover:brightness-110' : ''
                     }`}
                   />
                   <span
                     className={`text-[10px] mt-1.5 font-semibold ${
                       isCurrentMonth
-                        ? 'text-saffron-600 dark:text-amber-400 font-bold'
-                        : 'text-stone-500 dark:text-stone-400'
+                        ? 'text-theme-accent-text font-bold'
+                        : 'text-theme-text-muted'
                     }`}
                   >
                     {item.monthName}

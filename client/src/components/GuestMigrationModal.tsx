@@ -20,50 +20,56 @@ export const GuestMigrationModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white dark:bg-stone-900 border border-saffron-300 dark:border-stone-700 rounded-3xl p-6 max-w-md w-full shadow-2xl relative">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in"
+      style={{ backgroundColor: 'var(--color-overlay)' }}
+    >
+      <div className="theme-card rounded-3xl p-6 max-w-md w-full shadow-theme-lg relative">
         <button
+          type="button"
           onClick={dismissGuestMigration}
-          className="absolute top-4 right-4 p-1 rounded-full text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
+          aria-label="Close"
+          className="absolute top-4 right-4 p-1 rounded-full text-theme-text-muted hover:text-theme-text hover:bg-theme-muted transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="flex items-center gap-3 mb-4">
-          <div className="p-3 rounded-2xl bg-saffron-100 dark:bg-stone-800 text-saffron-600 dark:text-amber-400">
+          <div className="p-3 rounded-2xl bg-theme-muted text-theme-accent-text">
             <AlertCircle className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="font-heading font-bold text-lg text-stone-900 dark:text-white">
+            <h3 className="font-heading font-bold text-lg text-theme-text">
               {t.guestMergeTitle}
             </h3>
-            <p className="text-xs text-stone-500">{t.guestMergeDesc}</p>
+            <p className="text-xs text-theme-text-muted">{t.guestMergeDesc}</p>
           </div>
         </div>
 
         {/* Data Preview Card */}
-        <div className="bg-saffron-50 dark:bg-stone-800/80 border border-saffron-200 dark:border-stone-700 rounded-2xl p-4 my-4 text-center">
-          <span className="text-xs text-stone-500 dark:text-stone-400 block mb-1">
+        <div className="bg-theme-subtle border border-theme-border-subtle rounded-2xl p-4 my-4 text-center">
+          <span className="text-xs text-theme-text-muted block mb-1">
             Offline Guest Jap Count
           </span>
-          <span className="font-heading text-3xl font-extrabold text-saffron-600 dark:text-amber-400">
+          <span className="font-heading text-3xl font-extrabold text-theme-accent-text">
             {guestCountToMigrate.toLocaleString()}
           </span>
-          <span className="text-xs text-stone-500 block mt-1">
+          <span className="text-xs text-theme-text-muted block mt-1">
             (~{Math.floor(guestCountToMigrate / 108)} Malas)
           </span>
         </div>
 
-        <p className="text-xs text-stone-600 dark:text-stone-300 mb-6 leading-relaxed">
+        <p className="text-xs text-theme-text-secondary mb-6 leading-relaxed">
           Merging will safely sync these repetitions into your verified cloud account without duplicating or overwriting existing history.
         </p>
 
         {/* Action Buttons */}
         <div className="flex flex-col gap-2">
           <button
+            type="button"
             onClick={handleMerge}
             disabled={loading}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-600 text-white font-bold text-sm shadow-md hover:from-saffron-700 hover:to-amber-700 active:scale-95 transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 px-4 rounded-xl theme-btn-primary font-bold text-sm active:scale-95 transition-all flex items-center justify-center gap-2"
           >
             {loading ? (
               <span>Syncing to Cloud...</span>
@@ -76,8 +82,9 @@ export const GuestMigrationModal: React.FC = () => {
           </button>
 
           <button
+            type="button"
             onClick={dismissGuestMigration}
-            className="w-full py-2.5 px-4 rounded-xl text-stone-500 dark:text-stone-400 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+            className="w-full py-2.5 px-4 rounded-xl text-theme-text-secondary text-xs font-semibold hover:bg-theme-muted transition-colors"
           >
             {t.keepCloudOnly}
           </button>

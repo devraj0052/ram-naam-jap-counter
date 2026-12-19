@@ -1,41 +1,85 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect, useCallback } from 'react';
 import { Theme } from '../types/shared';
 
 interface ThemeContextType {
   theme: Theme;
   setTheme: (t: Theme) => void;
+  toggleTheme: () => void;
+}
+
+const STORAGE_KEY = 'ramjap_theme';
+const DEFAULT_THEME: Theme = 'light';
+const THEME_CYCLE: Theme[] = ['light', 'saffron', 'dark'];
+
+const THEME_META_COLOR: Record<Theme, string> = {
+  light: '#b45309',
+  saffron: '#ea580c',
+  dark: '#0b1120',
+};
+
+function normalizeTheme(value: unknown): Theme {
+  if (value === 'light' || value === 'saffron' || value === 'dark') {
+    return value;
+  }
+  return DEFAULT_THEME;
+}
+
+function readStoredTheme(): Theme {
+  if (typeof window === 'undefined') return DEFAULT_THEME;
+  try {
+    return normalizeTheme(window.localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return DEFAULT_THEME;
+  }
+}
+
+function persistTheme(theme: Theme): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // Storage can be blocked in restricted iframes or private mode
+  }
+}
+
+function applyThemeToDocument(theme: Theme): void {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  root.setAttribute('data-theme', theme);
+  root.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+  root.classList.remove('dark', 'theme-dark', 'theme-light', 'theme-saffron');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', THEME_META_COLOR[theme]);
+  }
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('ramjap_theme') as Theme;
-      if (saved && ['saffron', 'dark', 'light'].includes(saved)) return saved;
-    }
-    return 'saffron';
-  });
+  const [theme, setThemeState] = useState<Theme>(readStoredTheme);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove('theme-dark', 'theme-light', 'theme-saffron');
-    if (theme === 'dark') {
-      root.classList.add('theme-dark', 'dark');
-    } else if (theme === 'light') {
-      root.classList.add('theme-light');
-    } else {
-      root.classList.add('theme-saffron');
-    }
+  useLayoutEffect(() => {
+    applyThemeToDocument(theme);
   }, [theme]);
 
-  const setTheme = (t: Theme) => {
-    setThemeState(t);
-    localStorage.setItem('ramjap_theme', t);
-  };
+  const setTheme = useCallback((t: Theme) => {
+    const next = normalizeTheme(t);
+    setThemeState(next);
+    persistTheme(next);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const idx = THEME_CYCLE.indexOf(prev);
+      const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
+      persistTheme(next);
+      return next;
+    });
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

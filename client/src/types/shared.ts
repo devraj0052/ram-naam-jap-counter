@@ -1,5 +1,5 @@
 export type Language = 'en' | 'gu' | 'hi';
-export type Theme = 'saffron' | 'dark' | 'light';
+export type Theme = 'light' | 'saffron' | 'dark';
 
 export interface User {
   id: string;

@@ -22,6 +22,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { useJap } from '../context/JapContext';
 import { api } from '../services/api';
+import { Theme } from '../types/shared';
 
 interface ProfilePageProps {
   onNavigate: (page: string) => void;
@@ -66,10 +67,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
   if (!user) {
     return (
       <div className="w-full max-w-md mx-auto pt-8 text-center">
-        <p className="text-sm text-stone-500 mb-4">Please log in to view your profile.</p>
+        <p className="text-sm text-theme-text-muted mb-4">Please log in to view your profile.</p>
         <button
+          type="button"
           onClick={() => onNavigate('login')}
-          className="px-6 py-2 rounded-xl bg-saffron-600 text-white font-bold text-sm shadow hover:bg-saffron-700"
+          className="px-6 py-2 rounded-xl theme-btn-primary font-bold text-sm"
         >
           {t.login}
         </button>
@@ -181,46 +183,48 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
   return (
     <div className="w-full max-w-xl mx-auto pb-24 sm:pb-8">
       {/* Profile Header Card */}
-      <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-3xl p-6 shadow-sm mb-6">
+      <div className="theme-card rounded-3xl p-6 mb-6">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-saffron-600 to-amber-500 text-white font-heading font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-saffron-500/20">
+            <div className="w-16 h-16 rounded-2xl theme-btn-primary font-heading font-extrabold text-2xl flex items-center justify-center">
               {user.fullName.charAt(0).toUpperCase()}
             </div>
             <div>
-              <h2 className="font-heading font-bold text-xl text-stone-900 dark:text-white">
+              <h2 className="font-heading font-bold text-xl text-theme-text">
                 {user.fullName}
               </h2>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-xs text-stone-500 flex items-center gap-1">
+              <div className="flex items-center gap-2 mt-1 flex-wrap">
+                <span className="text-xs text-theme-text-muted flex items-center gap-1">
                   <Mail className="w-3.5 h-3.5" />
                   {user.email}
                 </span>
                 {isVerified ? (
-                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-theme-success-bg border border-theme-success-border text-theme-success-text">
                     <CheckCircle2 className="w-3 h-3" /> Verified
                   </span>
                 ) : (
                   <button
+                    type="button"
                     onClick={() => onNavigate('verify-email')}
-                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 hover:underline"
+                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-theme-warning-bg border border-theme-warning-border text-theme-warning-text hover:underline"
                   >
                     Verify Email
                   </button>
                 )}
               </div>
-              <span className="text-[11px] text-stone-400 mt-1 block">
+              <span className="text-[11px] text-theme-text-muted mt-1 block">
                 Joined: {new Date(user.createdAt).toLocaleDateString()}
               </span>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={() => {
               logout();
               onNavigate('home');
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/50 dark:bg-red-950/30 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 text-xs font-semibold transition-all active:scale-95 shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-theme-danger-border bg-theme-danger-bg text-theme-danger-text hover:bg-theme-danger-hover text-xs font-semibold transition-all active:scale-95 shadow-theme-sm"
             title={t.logout}
           >
             <LogOut className="w-3.5 h-3.5" />
@@ -232,23 +236,24 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
       {/* Account Settings List */}
       <div className="space-y-4">
         {/* Cloud Sync Status */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div className="theme-card rounded-2xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-saffron-100 dark:bg-stone-800 text-saffron-600 dark:text-amber-400">
+            <div className="p-2.5 rounded-xl bg-theme-muted text-theme-accent-text">
               <Cloud className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-semibold text-xs text-stone-800 dark:text-stone-100 block">
-                Cloud Sync Status: <span className="capitalize font-bold text-saffron-600">{syncState}</span>
+              <span className="font-semibold text-xs text-theme-text block">
+                Cloud Sync Status: <span className="capitalize font-bold text-theme-accent-text">{syncState}</span>
               </span>
-              <span className="text-[11px] text-stone-400">
+              <span className="text-[11px] text-theme-text-muted">
                 {lastSyncedAt ? `${t.lastSynced}: ${new Date(lastSyncedAt).toLocaleString()}` : 'Connected to cloud'}
               </span>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => syncNow()}
-            className="px-3 py-1.5 rounded-xl border border-saffron-300 dark:border-stone-700 text-xs font-semibold text-saffron-700 dark:text-amber-300 hover:bg-saffron-50 dark:hover:bg-stone-800 flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-xl border border-theme-border text-xs font-semibold text-theme-accent-text hover:bg-theme-muted flex items-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>{t.syncNow}</span>
@@ -256,31 +261,33 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Daily Target Setting */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div className="theme-card rounded-2xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-600 dark:text-amber-400">
+            <div className="p-2.5 rounded-xl bg-theme-muted text-theme-accent-text">
               <Target className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-semibold text-xs text-stone-800 dark:text-stone-100 block">
+              <span className="font-semibold text-xs text-theme-text block">
                 {t.dailyTarget}
               </span>
-              <span className="text-[11px] text-stone-400">
+              <span className="text-[11px] text-theme-text-muted">
                 {targetMalas} malas ({targetMalas * 108} Ram Naam)
               </span>
             </div>
           </div>
           <div className="flex items-center gap-1">
             <button
+              type="button"
               onClick={() => setTargetMalas(Math.max(1, targetMalas - 10))}
-              className="w-8 h-8 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold"
+              className="w-8 h-8 rounded-lg bg-theme-muted hover:bg-theme-hover text-theme-text font-bold"
             >
               -
             </button>
-            <span className="w-12 text-center text-xs font-bold font-mono">{targetMalas}</span>
+            <span className="w-12 text-center text-xs font-bold font-mono text-theme-text">{targetMalas}</span>
             <button
+              type="button"
               onClick={() => setTargetMalas(targetMalas + 10)}
-              className="w-8 h-8 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold"
+              className="w-8 h-8 rounded-lg bg-theme-muted hover:bg-theme-hover text-theme-text font-bold"
             >
               +
             </button>
@@ -288,16 +295,16 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Language Preference */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div className="theme-card rounded-2xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-stone-800 text-blue-600 dark:text-blue-400">
+            <div className="p-2.5 rounded-xl bg-theme-info-bg text-theme-info-text">
               <Globe className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-semibold text-xs text-stone-800 dark:text-stone-100 block">
+              <span className="font-semibold text-xs text-theme-text block">
                 {t.language}
               </span>
-              <span className="text-[11px] text-stone-400">
+              <span className="text-[11px] text-theme-text-muted">
                 {language === 'en' ? 'English' : language === 'gu' ? 'ગુજરાતી' : 'हिन्दी'}
               </span>
             </div>
@@ -305,7 +312,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value as any)}
-            className="px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200"
+            className="px-3 py-1.5 rounded-xl theme-input text-xs font-semibold"
           >
             <option value="en">English</option>
             <option value="gu">ગુજરાતી</option>
@@ -313,68 +320,72 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
           </select>
         </div>
 
-        {/* Theme Preference */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        {/* Theme Preference (light / saffron / dark) */}
+        <div className="theme-card rounded-2xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-orange-100 dark:bg-stone-800 text-orange-600 dark:text-orange-400">
+            <div className="p-2.5 rounded-xl bg-theme-muted text-theme-accent-text">
               <Palette className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-semibold text-xs text-stone-800 dark:text-stone-100 block">
+              <span className="font-semibold text-xs text-theme-text block">
                 {t.theme}
               </span>
-              <span className="text-[11px] text-stone-400 capitalize">{theme} Devotion</span>
+              <span className="text-[11px] text-theme-text-muted">
+                {theme === 'light' ? t.lightTheme : theme === 'saffron' ? t.saffronTheme : t.darkTheme}
+              </span>
             </div>
           </div>
           <select
+            aria-label={t.theme}
             value={theme}
-            onChange={(e) => setTheme(e.target.value as any)}
-            className="px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 capitalize"
+            onChange={(e) => setTheme(e.target.value as Theme)}
+            className="px-3 py-1.5 rounded-xl theme-input text-xs font-semibold"
           >
+            <option value="light">{t.lightTheme}</option>
             <option value="saffron">{t.saffronTheme}</option>
             <option value="dark">{t.darkTheme}</option>
-            <option value="light">{t.lightTheme}</option>
           </select>
         </div>
 
         {/* Change Password */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm">
+        <div className="theme-card rounded-2xl p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-stone-800 text-purple-600 dark:text-purple-400">
+              <div className="p-2.5 rounded-xl bg-theme-purple-bg text-theme-purple-text">
                 <Lock className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-semibold text-xs text-stone-800 dark:text-stone-100 block">
+                <span className="font-semibold text-xs text-theme-text block">
                   {t.changePassword}
                 </span>
-                <span className="text-[11px] text-stone-400">
+                <span className="text-[11px] text-theme-text-muted">
                   Update your authentication credentials
                 </span>
               </div>
             </div>
             <button
+              type="button"
               onClick={() => setShowChangePass(!showChangePass)}
-              className="px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold hover:bg-stone-50 dark:hover:bg-stone-800"
+              className="px-3 py-1.5 rounded-xl border border-theme-border text-xs font-semibold text-theme-text hover:bg-theme-muted"
             >
               {showChangePass ? 'Close' : 'Change'}
             </button>
           </div>
 
           {showChangePass && (
-            <form onSubmit={handleChangePassword} className="mt-4 pt-4 border-t border-stone-100 dark:border-stone-800 space-y-3">
+            <form onSubmit={handleChangePassword} className="mt-4 pt-4 border-t border-theme-border-subtle space-y-3">
               {passMsg && (
-                <div className="p-2.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-medium">
+                <div className="p-2.5 rounded-lg bg-theme-success-bg border border-theme-success-border text-theme-success-text text-xs font-medium">
                   {passMsg}
                 </div>
               )}
               {passErr && (
-                <div className="p-2.5 rounded-lg bg-red-50 text-red-600 text-xs font-medium">
+                <div className="p-2.5 rounded-lg bg-theme-danger-bg border border-theme-danger-border text-theme-danger-text text-xs font-medium">
                   {passErr}
                 </div>
               )}
               <div>
-                <label className="block text-[11px] font-semibold text-stone-600 dark:text-stone-300 mb-1">
+                <label className="block text-[11px] font-semibold text-theme-text-secondary mb-1">
                   {t.currentPassword}
                 </label>
                 <input
@@ -382,11 +393,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border text-xs dark:bg-stone-800 dark:border-stone-700"
+                  className="w-full px-3 py-2 rounded-xl theme-input text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-stone-600 dark:text-stone-300 mb-1">
+                <label className="block text-[11px] font-semibold text-theme-text-secondary mb-1">
                   {t.newPassword}
                 </label>
                 <input
@@ -395,13 +406,13 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 8 characters"
-                  className="w-full px-3 py-2 rounded-xl border text-xs dark:bg-stone-800 dark:border-stone-700"
+                  className="w-full px-3 py-2 rounded-xl theme-input text-xs"
                 />
               </div>
               <button
                 type="submit"
                 disabled={passLoading}
-                className="w-full py-2 rounded-xl bg-saffron-600 text-white font-bold text-xs shadow hover:bg-saffron-700 transition-all"
+                className="w-full py-2 rounded-xl theme-btn-primary font-bold text-xs transition-all"
               >
                 {passLoading ? 'Updating Password...' : 'Save New Password'}
               </button>
@@ -410,35 +421,36 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Email & SMTP Diagnostics */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm">
+        <div className="theme-card rounded-2xl p-4">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-stone-800 text-amber-600 dark:text-amber-400">
+              <div className="p-2.5 rounded-xl bg-theme-muted text-theme-accent-text">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-xs text-stone-800 dark:text-stone-100 block">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-semibold text-xs text-theme-text block">
                     Email Delivery & SMTP Service
                   </span>
                   {smtpInfo && (
                     <span
                       className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
                         smtpInfo.status.isConfigured
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                          ? 'bg-theme-success-bg border border-theme-success-border text-theme-success-text'
+                          : 'bg-theme-warning-bg border border-theme-warning-border text-theme-warning-text'
                       }`}
                     >
                       {smtpInfo.status.isConfigured ? 'Live SMTP Active' : 'Dev Simulator Mode'}
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] text-stone-400">
+                <span className="text-[11px] text-theme-text-muted">
                   Verify your SMTP setup or dispatch a live test OTP
                 </span>
               </div>
             </div>
             <button
+              type="button"
               onClick={async () => {
                 try {
                   const res = await api.testSmtp(user.email);
@@ -447,43 +459,44 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
                   alert(e.message || 'SMTP test failed');
                 }
               }}
-              className="px-3 py-1.5 rounded-xl border border-saffron-300 dark:border-stone-700 bg-saffron-50 dark:bg-stone-800 text-saffron-700 dark:text-amber-300 text-xs font-semibold hover:bg-saffron-100 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl border border-theme-border bg-theme-muted text-theme-accent-text text-xs font-semibold hover:bg-theme-hover flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>Test Email</span>
             </button>
           </div>
-          <p className="text-[11px] text-stone-500">
-            To receive live OTPs directly in Gmail, configure <code className="bg-stone-100 dark:bg-stone-800 px-1 py-0.5 rounded text-saffron-700 font-mono">SMTP_USER</code> and your 16-character Google App Password in <code className="bg-stone-100 dark:bg-stone-800 px-1 py-0.5 rounded text-saffron-700 font-mono">backend/.env</code>.
+          <p className="text-[11px] text-theme-text-muted">
+            To receive live OTPs directly in Gmail, configure <code className="bg-theme-muted px-1 py-0.5 rounded text-theme-accent-text font-mono">SMTP_USER</code> and your 16-character Google App Password in <code className="bg-theme-muted px-1 py-0.5 rounded text-theme-accent-text font-mono">backend/.env</code>.
           </p>
         </div>
 
         {/* Data Backup & Restore */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm">
-          <h4 className="font-semibold text-xs text-stone-800 dark:text-stone-100 mb-2">
+        <div className="theme-card rounded-2xl p-4">
+          <h4 className="font-semibold text-xs text-theme-text mb-2">
             Data Portability & Backup
           </h4>
-          <p className="text-[11px] text-stone-500 mb-4">
+          <p className="text-[11px] text-theme-text-muted mb-4">
             Export all your cloud records or import from an existing backup (supports modern JSON and your legacy .txt backup).
           </p>
 
           {importStatus && (
-            <div className="mb-3 p-2.5 rounded-lg bg-saffron-50 dark:bg-stone-800 text-saffron-700 dark:text-amber-300 text-xs font-medium">
+            <div className="mb-3 p-2.5 rounded-lg bg-theme-muted text-theme-accent-text text-xs font-medium">
               {importStatus}
             </div>
           )}
 
           <div className="grid grid-cols-2 gap-3">
             <button
+              type="button"
               onClick={handleExportData}
               disabled={exportLoading}
-              className="py-2.5 px-3 rounded-xl border border-saffron-300 dark:border-stone-700 bg-saffron-50/50 dark:bg-stone-800/50 hover:bg-saffron-100 text-saffron-800 dark:text-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              className="py-2.5 px-3 rounded-xl border border-theme-border bg-theme-subtle hover:bg-theme-muted text-theme-accent-text text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{exportLoading ? 'Exporting...' : 'Export Backup'}</span>
             </button>
 
-            <label className="py-2.5 px-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/50 hover:bg-stone-100 text-stone-700 dark:text-stone-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+            <label className="py-2.5 px-3 rounded-xl border border-theme-border bg-theme-subtle hover:bg-theme-muted text-theme-text-secondary text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" />
               <span>{importLoading ? 'Importing...' : 'Restore File'}</span>
               <input
@@ -497,26 +510,27 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Log Out Option */}
-        <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div className="theme-card rounded-2xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400">
+            <div className="p-2.5 rounded-xl bg-theme-danger-bg text-theme-danger-text">
               <LogOut className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-semibold text-xs text-stone-800 dark:text-stone-100 block">
+              <span className="font-semibold text-xs text-theme-text block">
                 {t.logout}
               </span>
-              <span className="text-[11px] text-stone-400">
+              <span className="text-[11px] text-theme-text-muted">
                 Safely sign out of your account on this device
               </span>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => {
               logout();
               onNavigate('home');
             }}
-            className="px-4 py-2 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-100 dark:hover:bg-red-900/50 flex items-center gap-1.5 transition-all active:scale-95 shadow-sm"
+            className="px-4 py-2 rounded-xl border border-theme-danger-border bg-theme-danger-bg text-theme-danger-text text-xs font-semibold hover:bg-theme-danger-hover flex items-center gap-1.5 transition-all active:scale-95 shadow-theme-sm"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{t.logout}</span>
@@ -524,22 +538,23 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Delete Account */}
-        <div className="bg-red-50/40 dark:bg-red-950/20 border border-red-200 dark:border-red-900/60 rounded-2xl p-4 shadow-sm">
+        <div className="bg-theme-danger-bg border border-theme-danger-border rounded-2xl p-4 shadow-theme-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400">
+              <div className="p-2.5 rounded-xl bg-theme-danger-hover text-theme-danger-text">
                 <Trash2 className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-bold text-xs text-red-700 dark:text-red-400 block">
+                <span className="font-bold text-xs text-theme-danger-text block">
                   {t.deleteAccount}
                 </span>
-                <span className="text-[11px] text-red-600/80 dark:text-red-400/80">
+                <span className="text-[11px] text-theme-danger-text opacity-90">
                   Permanently erase your account, sessions, and cloud data
                 </span>
               </div>
             </div>
             <button
+              type="button"
               onClick={() => setShowDeleteModal(true)}
               className="px-3.5 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs shadow hover:bg-red-700 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
@@ -552,33 +567,38 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-stone-900 border border-red-300 dark:border-red-800 rounded-3xl p-6 max-w-md w-full shadow-2xl relative">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in"
+          style={{ backgroundColor: 'var(--color-overlay)' }}
+        >
+          <div className="theme-card border-theme-danger-border rounded-3xl p-6 max-w-md w-full shadow-theme-lg relative">
             <button
+              type="button"
               onClick={() => setShowDeleteModal(false)}
-              className="absolute top-4 right-4 p-1 rounded-full text-stone-400 hover:text-stone-600"
+              aria-label="Close"
+              className="absolute top-4 right-4 p-1 rounded-full text-theme-text-muted hover:text-theme-text hover:bg-theme-muted"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 rounded-2xl bg-red-100 text-red-600">
+              <div className="p-3 rounded-2xl bg-theme-danger-bg text-theme-danger-text">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-base text-stone-900 dark:text-white">
+                <h3 className="font-bold text-base text-theme-text">
                   {t.deleteAccount}
                 </h3>
-                <p className="text-xs text-red-600 font-semibold">Irreversible Action</p>
+                <p className="text-xs text-theme-danger-text font-semibold">Irreversible Action</p>
               </div>
             </div>
 
-            <p className="text-xs text-stone-600 dark:text-stone-300 mb-4 leading-relaxed">
+            <p className="text-xs text-theme-text-secondary mb-4 leading-relaxed">
               {t.deleteWarning} To proceed, please enter your password below to confirm your identity.
             </p>
 
             {deleteErr && (
-              <div className="mb-4 p-2.5 rounded-lg bg-red-50 text-red-600 text-xs font-medium">
+              <div className="mb-4 p-2.5 rounded-lg bg-theme-danger-bg border border-theme-danger-border text-theme-danger-text text-xs font-medium">
                 {deleteErr}
               </div>
             )}
@@ -588,11 +608,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
               value={deletePass}
               onChange={(e) => setDeletePass(e.target.value)}
               placeholder="Enter your account password"
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm mb-4 focus:ring-2 focus:ring-red-500"
+              className="w-full px-4 py-2.5 rounded-xl theme-input text-sm mb-4"
             />
 
             <div className="flex gap-2">
               <button
+                type="button"
                 onClick={handleDeleteAccount}
                 disabled={deleteLoading}
                 className="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs shadow hover:bg-red-700 transition-colors"
@@ -600,8 +621,9 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
                 {deleteLoading ? 'Deleting Account...' : t.confirmDelete}
               </button>
               <button
+                type="button"
                 onClick={() => setShowDeleteModal(false)}
-                className="px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold"
+                className="px-4 py-2.5 rounded-xl border border-theme-border text-theme-text text-xs font-semibold hover:bg-theme-muted"
               >
                 Cancel
               </button>

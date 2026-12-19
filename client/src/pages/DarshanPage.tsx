@@ -13,21 +13,21 @@ export const DarshanPage: React.FC = () => {
     <div className="w-full max-w-2xl mx-auto pb-24 sm:pb-8">
       {/* Title */}
       <div className="text-center mb-6">
-        <h2 className="font-heading font-bold text-2xl text-stone-900 dark:text-white flex items-center justify-center gap-2">
-          <Sparkles className="w-6 h-6 text-amber-500" />
+        <h2 className="font-heading font-bold text-2xl text-theme-text flex items-center justify-center gap-2">
+          <Sparkles className="w-6 h-6 text-theme-accent-text" />
           <span>{t.darshan}</span>
         </h2>
-        <p className="text-xs text-stone-500 mt-1">
+        <p className="text-xs text-theme-text-muted mt-1">
           Select your favorite divine Shri Ram darshan wallpaper for your Jap Counter
         </p>
       </div>
 
       {/* Devotional Chaupai Card */}
-      <div className="bg-gradient-to-r from-amber-500/10 via-saffron-500/15 to-orange-500/10 border border-saffron-300 dark:border-stone-700 rounded-2xl p-4 text-center mb-6 shadow-sm">
-        <p className="font-sacred text-base sm:text-lg text-saffron-900 dark:text-amber-200 font-bold mb-1">
+      <div className="bg-theme-muted border border-theme-border rounded-2xl p-4 text-center mb-6 shadow-theme-sm">
+        <p className="font-sacred text-base sm:text-lg text-theme-text font-bold mb-1">
           मंगल भवन अमंगल हारी । द्रवहु सुदसरथ अजिर बिहारी ॥
         </p>
-        <p className="font-sacred text-xs sm:text-sm text-saffron-800 dark:text-amber-300">
+        <p className="font-sacred text-xs sm:text-sm text-theme-accent-text">
           श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् ।
         </p>
       </div>
@@ -40,10 +40,10 @@ export const DarshanPage: React.FC = () => {
             <div
               key={id}
               onClick={() => setSelectedDarshanId(id)}
-              className={`group relative rounded-2xl overflow-hidden cursor-pointer border-2 transition-all duration-200 aspect-[4/5] bg-stone-100 dark:bg-stone-800 ${
+              className={`group relative rounded-2xl overflow-hidden cursor-pointer border-2 transition-all duration-200 aspect-[4/5] bg-theme-muted ${
                 isSelected
-                  ? 'border-saffron-500 ring-4 ring-saffron-500/20 scale-[1.02] shadow-xl'
-                  : 'border-transparent hover:border-saffron-300 hover:scale-[1.01]'
+                  ? 'border-theme-primary ring-4 ring-theme-primary/20 scale-[1.02] shadow-theme-lg'
+                  : 'border-theme-border-subtle hover:border-theme-border hover:scale-[1.01]'
               }`}
             >
               <img
@@ -56,16 +56,16 @@ export const DarshanPage: React.FC = () => {
                 }}
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 opacity-90 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 opacity-90 group-hover:opacity-100 transition-opacity" />
 
               {/* Selection Badge */}
               <div className="absolute top-2.5 right-2.5">
                 {isSelected ? (
-                  <div className="bg-saffron-500 text-white p-1 rounded-full shadow-lg">
+                  <div className="bg-theme-primary text-theme-on-primary p-1 rounded-full shadow-lg">
                     <Check className="w-4 h-4 stroke-[3]" />
                   </div>
                 ) : (
-                  <div className="bg-black/40 backdrop-blur-sm text-white/70 p-1 rounded-full group-hover:text-white transition-colors">
+                  <div className="bg-black/45 backdrop-blur-sm text-white/85 p-1 rounded-full group-hover:text-white transition-colors">
                     <Heart className="w-4 h-4" />
                   </div>
                 )}
@@ -77,7 +77,7 @@ export const DarshanPage: React.FC = () => {
                   श्री राम दर्शन #{id}
                 </span>
                 {isSelected && (
-                  <span className="block text-[10px] text-amber-300 font-medium">
+                  <span className="block text-[10px] text-amber-200 font-medium">
                     (Active Wallpaper)
                   </span>
                 )}

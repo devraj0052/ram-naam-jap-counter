@@ -137,18 +137,18 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
 
   return (
     <div className="w-full max-w-md mx-auto pt-4 pb-24 sm:pb-8">
-      <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="theme-card rounded-3xl p-6 sm:p-8 shadow-theme-lg">
         <div className="text-center mb-6">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-saffron-100 dark:bg-stone-800 flex items-center justify-center text-saffron-600 dark:text-amber-400 mb-3 shadow-sm">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-theme-muted flex items-center justify-center text-theme-accent-text mb-3 shadow-theme-sm">
             <Mail className="w-6 h-6" />
           </div>
-          <h2 className="font-heading font-bold text-2xl text-stone-900 dark:text-white">
+          <h2 className="font-heading font-bold text-2xl text-theme-text">
             {t.verifyEmail}
           </h2>
-          <p className="text-xs text-stone-500 mt-1">
+          <p className="text-xs text-theme-text-muted mt-1">
             {email ? (
               <>
-                A 6-digit verification code was sent to <strong className="text-stone-800 dark:text-stone-200">{email}</strong>
+                A 6-digit verification code was sent to <strong className="text-theme-text">{email}</strong>
               </>
             ) : (
               'Enter the 6-digit verification code sent to your email address.'
@@ -158,41 +158,41 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
 
         {/* Development Mode Helper Banner */}
         {devOtp && isSimulated && (
-          <div className="mb-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-dashed border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 text-xs">
-            <div className="flex items-center gap-1.5 font-bold mb-1 text-amber-800 dark:text-amber-300">
-              <Sparkles className="w-4 h-4 text-amber-600" />
+          <div className="mb-4 p-3.5 rounded-2xl bg-theme-warning-bg border-2 border-dashed border-theme-warning-border text-theme-warning-text text-xs">
+            <div className="flex items-center gap-1.5 font-bold mb-1">
+              <Sparkles className="w-4 h-4" />
               <span>Development Mode Notice</span>
             </div>
-            <p className="text-[11px] leading-relaxed mb-2 text-stone-600 dark:text-stone-300">
-              SMTP is not configured in <code className="bg-amber-100 dark:bg-stone-800 px-1 py-0.5 rounded">backend/.env</code>. Your verification OTP code is:
+            <p className="text-[11px] leading-relaxed mb-2 opacity-90">
+              SMTP is not configured in <code className="bg-theme-surface px-1 py-0.5 rounded">backend/.env</code>. Your verification OTP code is:
             </p>
-            <div className="flex items-center justify-between bg-white dark:bg-stone-800 p-2 rounded-xl border border-amber-200 dark:border-stone-700">
-              <span className="font-mono text-base font-extrabold tracking-widest text-saffron-600 dark:text-amber-400">
+            <div className="flex items-center justify-between bg-theme-surface p-2 rounded-xl border border-theme-warning-border">
+              <span className="font-mono text-base font-extrabold tracking-widest text-theme-accent-text">
                 {devOtp}
               </span>
               <button
                 type="button"
                 onClick={() => setCode(devOtp)}
-                className="text-[11px] font-bold text-saffron-700 dark:text-amber-300 underline hover:text-saffron-900"
+                className="text-[11px] font-bold text-theme-accent-text underline hover:opacity-80"
               >
                 Auto-fill Code
               </button>
             </div>
-            <p className="text-[10px] text-stone-400 mt-2">
+            <p className="text-[10px] opacity-85 mt-2">
               💡 To deliver real emails to your Gmail inbox, add your Gmail App Password to <code className="font-mono">.env</code>.
             </p>
           </div>
         )}
 
         {message && (
-          <div className="mb-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-medium flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-theme-success-bg border border-theme-success-border text-theme-success-text text-xs font-medium flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{message}</span>
           </div>
         )}
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-xs font-medium flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-theme-danger-bg border border-theme-danger-border text-theme-danger-text text-xs font-medium flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -200,7 +200,7 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
 
         <form onSubmit={handleManualSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.email}
             </label>
             <input
@@ -209,12 +209,12 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your.email@example.com"
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
+              className="w-full px-4 py-2.5 rounded-xl theme-input text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.verificationCode}
             </label>
             <input
@@ -224,7 +224,7 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
               placeholder="e.g. 582914"
-              className="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-2xl tracking-[8px] font-mono text-center focus:outline-none focus:ring-2 focus:ring-saffron-500 font-bold shadow-inner"
+              className="w-full px-4 py-3 rounded-xl theme-input text-2xl tracking-[8px] font-mono text-center font-bold shadow-inner"
               autoFocus
             />
           </div>
@@ -232,7 +232,7 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
           <button
             type="submit"
             disabled={loading || code.trim().length !== 6}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-600 hover:from-saffron-700 hover:to-amber-700 text-white font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 mt-2 disabled:opacity-50 cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl theme-btn-primary font-bold text-sm active:scale-95 transition-all flex items-center justify-center gap-2 mt-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <span>Verifying OTP...</span>
@@ -246,12 +246,12 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
         </form>
 
         {/* Resend Code with 60s cooldown */}
-        <div className="mt-6 pt-5 border-t border-stone-100 dark:border-stone-800 text-center">
+        <div className="mt-6 pt-5 border-t border-theme-border-subtle text-center">
           <button
             type="button"
             disabled={resending || cooldown > 0}
             onClick={handleResend}
-            className="text-xs text-saffron-600 dark:text-amber-400 font-semibold hover:underline disabled:text-stone-400 disabled:no-underline flex items-center justify-center gap-1.5 mx-auto"
+            className="text-xs text-theme-accent-text font-semibold hover:underline disabled:text-theme-text-muted disabled:no-underline flex items-center justify-center gap-1.5 mx-auto"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
             {cooldown > 0 ? (
@@ -263,9 +263,9 @@ export const VerifyEmailPage: React.FC<VerifyEmailPageProps> = ({
 
           {/* Diagnostic SMTP Indicator */}
           {smtpStatus && (
-            <p className="text-[10px] text-stone-400 mt-4">
+            <p className="text-[10px] text-theme-text-muted mt-4">
               SMTP Provider: {smtpStatus.status.provider} • Real Delivery:{' '}
-              <strong className={smtpStatus.status.isConfigured ? 'text-emerald-600' : 'text-amber-600'}>
+              <strong className={smtpStatus.status.isConfigured ? 'text-theme-success-text' : 'text-theme-warning-text'}>
                 {smtpStatus.status.isConfigured ? 'Active' : 'Dev Simulator Mode'}
               </strong>
             </p>

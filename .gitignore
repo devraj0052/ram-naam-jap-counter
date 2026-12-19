@@ -45,3 +45,8 @@ Thumbs.db
 .expo/
 .expo-shared/
 web-build/
+
+# Local tooling & browser verification artifacts
+.playwright-cli/
+.aistudio/
+

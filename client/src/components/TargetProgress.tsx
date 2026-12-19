@@ -34,18 +34,18 @@ export const TargetProgress: React.FC<TargetProgressProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="w-full max-w-md bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-2xl p-5 shadow-sm mt-4">
+    <div className="w-full max-w-md theme-card rounded-2xl p-5 mt-4">
       {/* Target Title & Controls */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-saffron-100 dark:bg-stone-800 text-saffron-600 dark:text-amber-400">
+          <div className="p-2 rounded-xl bg-theme-muted text-theme-accent-text">
             <Target className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-semibold text-sm text-stone-800 dark:text-stone-100">
+            <h3 className="font-semibold text-sm text-theme-text">
               {t.dailyTarget}
             </h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-theme-text-muted">
               {todayMalas} / {targetMalas} {t.targetMalas} ({todayCount.toLocaleString()} / {targetCount.toLocaleString()} counts)
             </p>
           </div>
@@ -60,23 +60,27 @@ export const TargetProgress: React.FC<TargetProgressProps> = ({ onNavigate }) =>
               max="5000"
               value={editVal}
               onChange={(e) => setEditVal(e.target.value)}
-              className="w-16 px-2 py-1 text-xs border rounded-lg dark:bg-stone-800 dark:border-stone-700 dark:text-white"
+              className="w-16 px-2 py-1 text-xs rounded-lg theme-input"
             />
             <button
+              type="button"
               onClick={handleSaveTarget}
-              className="p-1.5 rounded-lg bg-saffron-600 text-white hover:bg-saffron-700"
+              aria-label="Save target"
+              className="p-1.5 rounded-lg theme-btn-primary"
             >
               <Check className="w-3.5 h-3.5" />
             </button>
           </div>
         ) : (
           <button
+            type="button"
             onClick={() => {
               setEditVal(targetMalas.toString());
               setIsEditing(true);
             }}
-            className="p-2 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+            className="p-2 rounded-lg text-theme-text-muted hover:text-theme-text hover:bg-theme-muted transition-colors"
             title="Edit Daily Target"
+            aria-label="Edit Daily Target"
           >
             <Edit3 className="w-4 h-4" />
           </button>
@@ -84,21 +88,26 @@ export const TargetProgress: React.FC<TargetProgressProps> = ({ onNavigate }) =>
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full bg-stone-100 dark:bg-stone-800 rounded-full h-3.5 overflow-hidden p-0.5 mb-2 relative">
+      <div className="w-full bg-theme-bar-track rounded-full h-3.5 overflow-hidden p-0.5 mb-2 relative">
         <div
           className={`h-full rounded-full transition-all duration-300 ${
-            isTargetAchieved
-              ? 'bg-gradient-to-r from-emerald-500 to-green-600'
-              : 'bg-gradient-to-r from-amber-400 to-saffron-600'
+            isTargetAchieved ? 'bg-gradient-to-r from-emerald-600 to-green-700' : ''
           }`}
-          style={{ width: `${progressPct}%` }}
+          style={{
+            width: `${progressPct}%`,
+            ...(isTargetAchieved
+              ? {}
+              : {
+                  backgroundImage: 'linear-gradient(to right, var(--color-bar-to), var(--color-bar-from))',
+                }),
+          }}
         />
       </div>
 
-      <div className="flex justify-between items-center text-xs font-medium text-stone-600 dark:text-stone-400 mb-4">
+      <div className="flex justify-between items-center text-xs font-medium text-theme-text-secondary mb-4">
         <span>{progressPct}% Completed</span>
         {isTargetAchieved ? (
-          <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+          <span className="text-theme-success-text font-bold flex items-center gap-1">
             🚩 {t.targetReached}
           </span>
         ) : (
@@ -107,32 +116,32 @@ export const TargetProgress: React.FC<TargetProgressProps> = ({ onNavigate }) =>
       </div>
 
       {/* Streaks Banner */}
-      <div className="grid grid-cols-2 gap-2 pt-3 border-t border-stone-100 dark:border-stone-800 text-xs">
+      <div className="grid grid-cols-2 gap-2 pt-3 border-t border-theme-border-subtle text-xs">
         <div
           onClick={() => onNavigate?.('history')}
-          className={`flex items-center gap-2 bg-saffron-50 dark:bg-stone-800/60 p-2.5 rounded-xl border border-transparent transition-all ${
-            onNavigate ? 'cursor-pointer hover:border-saffron-300 dark:hover:border-stone-700 hover:scale-[1.01]' : ''
+          className={`flex items-center gap-2 bg-theme-subtle p-2.5 rounded-xl border border-theme-border-subtle transition-all ${
+            onNavigate ? 'cursor-pointer hover:border-theme-primary hover:scale-[1.01]' : ''
           }`}
           title="Click to view daily streak history in audit log"
         >
-          <Flame className="w-4 h-4 text-orange-500 shrink-0" />
+          <Flame className="w-4 h-4 text-theme-accent-text shrink-0" />
           <div>
-            <span className="text-stone-500 dark:text-stone-400 block text-[10px]">{t.dayStreak}</span>
-            <span className="font-bold text-stone-800 dark:text-stone-100">{currentStreak} Days</span>
+            <span className="text-theme-text-muted block text-[10px]">{t.dayStreak}</span>
+            <span className="font-bold text-theme-text">{currentStreak} Days</span>
           </div>
         </div>
 
         <div
           onClick={() => onNavigate?.('history')}
-          className={`flex items-center gap-2 bg-amber-50 dark:bg-stone-800/60 p-2.5 rounded-xl border border-transparent transition-all ${
-            onNavigate ? 'cursor-pointer hover:border-amber-300 dark:hover:border-stone-700 hover:scale-[1.01]' : ''
+          className={`flex items-center gap-2 bg-theme-subtle p-2.5 rounded-xl border border-theme-border-subtle transition-all ${
+            onNavigate ? 'cursor-pointer hover:border-theme-primary hover:scale-[1.01]' : ''
           }`}
           title="Click to view longest streak history in audit log"
         >
-          <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
+          <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
           <div>
-            <span className="text-stone-500 dark:text-stone-400 block text-[10px]">{t.longestStreak}</span>
-            <span className="font-bold text-stone-800 dark:text-stone-100">{longestStreak} Days</span>
+            <span className="text-theme-text-muted block text-[10px]">{t.longestStreak}</span>
+            <span className="font-bold text-theme-text">{longestStreak} Days</span>
           </div>
         </div>
       </div>

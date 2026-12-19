@@ -25,22 +25,28 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         aria-label="Divine Darshan"
         className="w-full max-w-md mx-auto mb-5 px-1"
       >
-        <div className="relative bg-gradient-to-b from-amber-50 via-white to-amber-50/50 dark:from-stone-900 dark:via-stone-900/90 dark:to-stone-950 border border-amber-300/70 dark:border-amber-600/40 rounded-3xl p-3 sm:p-4 shadow-lg shadow-amber-500/5 dark:shadow-black/40 overflow-hidden transition-all duration-300">
-          {/* Subtle Decorative Golden Aura */}
-          <div className="absolute -top-10 -right-10 w-32 h-32 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-saffron-500/20 rounded-full blur-2xl pointer-events-none" />
+        <div className="relative theme-card rounded-3xl p-3 sm:p-4 shadow-theme-md overflow-hidden transition-all duration-300">
+          {/* Subtle Decorative Aura */}
+          <div
+            className="absolute -top-10 -right-10 w-32 h-32 rounded-full blur-2xl pointer-events-none"
+            style={{ backgroundColor: 'var(--color-aura-1)' }}
+          />
+          <div
+            className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full blur-2xl pointer-events-none"
+            style={{ backgroundColor: 'var(--color-aura-2)' }}
+          />
 
           {/* Header Row: Title & Action Controls */}
           <div className="flex items-center justify-between gap-2 mb-2.5 relative z-10">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-xl bg-gradient-to-tr from-amber-500 to-saffron-500 text-white shadow-sm">
+              <span className="p-1.5 rounded-xl theme-btn-primary">
                 <Sparkles className="w-4 h-4" />
               </span>
               <div>
-                <h2 className="font-heading font-bold text-sm sm:text-base text-stone-900 dark:text-amber-100 leading-tight">
+                <h2 className="font-heading font-bold text-sm sm:text-base text-theme-text leading-tight">
                   {t.divineDarshanTitle}
                 </h2>
-                <span className="text-[10px] text-saffron-700 dark:text-amber-400/80 font-sacred font-semibold">
+                <span className="text-[10px] text-theme-accent-text font-sacred font-semibold">
                   ॥ सियावर रामचंद्र की जय ॥
                 </span>
               </div>
@@ -50,18 +56,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => onNavigate('darshan')}
-                className="px-2.5 py-1 text-xs font-semibold text-saffron-700 dark:text-amber-300 bg-saffron-100/80 dark:bg-stone-800 hover:bg-saffron-200/90 dark:hover:bg-stone-700 border border-saffron-300/80 dark:border-stone-700 rounded-full flex items-center gap-1 transition-all shadow-xs cursor-pointer active:scale-95"
+                className="px-2.5 py-1 text-xs font-semibold text-theme-accent-text bg-theme-muted hover:bg-theme-hover border border-theme-border rounded-full flex items-center gap-1 transition-all shadow-theme-sm cursor-pointer active:scale-95"
                 title={t.changeDarshan}
               >
-                <ImageIcon className="w-3.5 h-3.5 text-saffron-600 dark:text-amber-400" />
+                <ImageIcon className="w-3.5 h-3.5 text-theme-accent-text" />
                 <span>{t.changeDarshan}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="p-1 text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 rounded-full transition-colors cursor-pointer"
+                className="p-1 text-theme-text-muted hover:text-theme-text rounded-full transition-colors cursor-pointer"
                 title={isExpanded ? 'Collapse' : 'Expand'}
+                aria-label={isExpanded ? 'Collapse' : 'Expand'}
               >
                 {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
@@ -72,7 +79,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {isExpanded && (
             <div
               onClick={() => onNavigate('darshan')}
-              className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden shadow-inner border border-amber-200/60 dark:border-stone-800 cursor-pointer group bg-stone-100 dark:bg-stone-800"
+              className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden shadow-inner border border-theme-border-subtle cursor-pointer group bg-theme-muted"
               title="Click to view all Shri Ram wallpapers"
             >
               <img

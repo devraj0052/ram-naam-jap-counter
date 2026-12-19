@@ -43,10 +43,18 @@ export const PwaInstallPrompt: React.FC = () => {
   if (isStandalone || dismissed) return null;
 
   return (
-    <div className="w-full max-w-md bg-gradient-to-r from-saffron-500 to-amber-600 rounded-2xl p-4 text-white shadow-lg mb-6 relative overflow-hidden">
+    <div
+      className="w-full max-w-md rounded-2xl p-4 shadow-theme-md mb-6 relative overflow-hidden"
+      style={{
+        backgroundImage: 'linear-gradient(to right, var(--color-primary-from), var(--color-primary-to))',
+        color: 'var(--color-on-primary)',
+      }}
+    >
       <button
+        type="button"
         onClick={() => setDismissed(true)}
-        className="absolute top-3 right-3 p-1 rounded-full bg-black/10 hover:bg-black/20 text-white/80 transition-colors"
+        aria-label="Dismiss install prompt"
+        className="absolute top-3 right-3 p-1 rounded-full bg-black/15 hover:bg-black/25 text-white transition-colors"
       >
         <X className="w-4 h-4" />
       </button>
@@ -57,15 +65,16 @@ export const PwaInstallPrompt: React.FC = () => {
         </div>
         <div>
           <h4 className="font-bold text-sm leading-snug">{t.installApp}</h4>
-          <p className="text-xs text-white/90 mt-0.5 leading-relaxed">
+          <p className="text-xs text-white/95 mt-0.5 leading-relaxed">
             {t.installAppDesc}
           </p>
 
           {/* Android / Desktop Chrome Install */}
           {deferredPrompt && (
             <button
+              type="button"
               onClick={handleInstallClick}
-              className="mt-3 flex items-center gap-1.5 bg-white text-saffron-800 font-bold text-xs px-4 py-2 rounded-xl shadow hover:bg-amber-50 active:scale-95 transition-all cursor-pointer"
+              className="mt-3 flex items-center gap-1.5 bg-theme-surface text-theme-accent-text font-bold text-xs px-4 py-2 rounded-xl shadow hover:bg-theme-muted active:scale-95 transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Install PWA to Home Screen</span>

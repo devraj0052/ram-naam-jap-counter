@@ -67,22 +67,22 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="w-full max-w-md mx-auto pt-4 pb-24 sm:pb-8">
-      <div className="bg-white dark:bg-stone-900 border border-saffron-200 dark:border-stone-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="theme-card rounded-3xl p-6 sm:p-8 shadow-theme-lg">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-saffron-600 to-amber-500 flex items-center justify-center text-white font-sacred text-2xl font-bold shadow-md shadow-saffron-500/20 mb-3">
+          <div className="w-12 h-12 mx-auto rounded-2xl theme-btn-primary flex items-center justify-center font-sacred text-2xl font-bold mb-3">
             राम
           </div>
-          <h2 className="font-heading font-bold text-2xl text-stone-900 dark:text-white">
+          <h2 className="font-heading font-bold text-2xl text-theme-text">
             {t.register}
           </h2>
-          <p className="text-xs text-stone-500 mt-1">
+          <p className="text-xs text-theme-text-muted mt-1">
             Join the Shri Ram Naam Jap platform to sync your counts across devices
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-300 text-xs font-medium flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-theme-danger-bg border border-theme-danger-border text-theme-danger-text text-xs font-medium flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -91,59 +91,60 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {/* Full Name */}
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.fullName}
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-stone-400 absolute left-3.5 top-3" />
+              <User className="w-4 h-4 text-theme-text-muted absolute left-3.5 top-3" />
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Ramesh Patel"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl theme-input text-sm"
               />
             </div>
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.email}
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-3" />
+              <Mail className="w-4 h-4 text-theme-text-muted absolute left-3.5 top-3" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ramesh@example.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl theme-input text-sm"
               />
             </div>
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.password}
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-3" />
+              <Lock className="w-4 h-4 text-theme-text-muted absolute left-3.5 top-3" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 8 characters"
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all"
+                className="w-full pl-10 pr-10 py-2.5 rounded-xl theme-input text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-3.5 top-3 text-theme-text-muted hover:text-theme-text"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -152,31 +153,31 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
 
           {/* Confirm Password */}
           <div>
-            <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-theme-text-secondary mb-1">
               {t.confirmPassword}
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-3" />
+              <Lock className="w-4 h-4 text-theme-text-muted absolute left-3.5 top-3" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter password"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl theme-input text-sm"
               />
             </div>
           </div>
 
           {/* Password Strength Indicator */}
-          <div className="flex items-center gap-4 text-[11px] text-stone-500 pt-1">
-            <span className={isLengthValid ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : ''}>
+          <div className="flex items-center gap-4 text-[11px] text-theme-text-muted pt-1">
+            <span className={isLengthValid ? 'text-theme-success-text font-semibold' : ''}>
               ✓ 8+ chars
             </span>
-            <span className={hasLetter ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : ''}>
+            <span className={hasLetter ? 'text-theme-success-text font-semibold' : ''}>
               ✓ letters
             </span>
-            <span className={hasNumber ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : ''}>
+            <span className={hasNumber ? 'text-theme-success-text font-semibold' : ''}>
               ✓ numbers
             </span>
           </div>
@@ -185,7 +186,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-600 hover:from-saffron-700 hover:to-amber-700 text-white font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 mt-4"
+            className="w-full py-3 px-4 rounded-xl theme-btn-primary font-bold text-sm active:scale-95 transition-all flex items-center justify-center gap-2 mt-4"
           >
             {loading ? (
               <span>Creating Account...</span>
@@ -199,12 +200,13 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate }) => {
         </form>
 
         {/* Login Link */}
-        <div className="mt-6 pt-5 border-t border-stone-100 dark:border-stone-800 text-center">
-          <p className="text-xs text-stone-500">
+        <div className="mt-6 pt-5 border-t border-theme-border-subtle text-center">
+          <p className="text-xs text-theme-text-muted">
             Already have an account?{' '}
             <button
+              type="button"
               onClick={() => onNavigate('login')}
-              className="font-bold text-saffron-600 dark:text-amber-400 hover:underline"
+              className="font-bold text-theme-accent-text hover:underline"
             >
               {t.login}
             </button>
